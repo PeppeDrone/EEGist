@@ -1,0 +1,57 @@
+EEGist Research and Education License 1.0
+
+1. Scope and definitions
+
+This licence applies to the original material expressly made available under it in the EEGist repository and website. "Material" includes the original frontend software, HTML, CSS, JavaScript, associated original tools and tests, documentation, and the expressly released example data and aggregated reference resources. Example data include the released EEG excerpts, model outputs, feature vectors, attribution maps and associated metadata. Aggregated reference resources include the released feature-distribution curves and associated summaries.
+
+"Licensor" means each person or entity that owns or is authorised to license rights in the relevant Material and makes that Material available under this licence. The applicable notices identify rightsholders where established. A project contributor or manuscript author is not necessarily the owner of every part of the Material.
+
+This licence does not grant access or rights to private source recordings, clinical records, unpublished data, backend software, model weights, training code or other material not released under it. Third-party components and separately marked material remain governed by their own notices and licences.
+
+"Non-commercial research and education" means scientific investigation, scholarly review, reproducibility assessment, teaching, study and related evaluation that are not primarily directed toward commercial advantage or monetary compensation. The character of the activity, not merely the legal status of the user or institution, determines whether a use is non-commercial. Public or charitable research funding does not, on its own, make a use commercial.
+
+"Commercial use" includes selling or licensing the Material for a fee; incorporating it into a product or paid service; providing commercial analysis or consulting based on it; or using it to develop, test, train, validate or improve a product or service intended for commercial exploitation. A free demonstration used primarily to promote such a product or service is also commercial use.
+
+"Clinical use" means use of the Material, or a modification of it, to inform diagnosis, screening, triage, monitoring, prognosis, treatment, clinical reporting, or any other decision or action concerning the care of an individual. It includes use as clinical decision support and incorporation into a patient-care workflow or a device or service for patient care. Retrospective or offline research, including research on clinical data, is not clinical use under this definition when it does not influence individual care and is otherwise lawful and within this licence.
+
+2. Limited permission
+
+Subject to these conditions, each Licensor grants, to the extent of the rights they can grant, a worldwide, non-exclusive, royalty-free permission to access, download, reproduce, execute, study, analyse and modify the Material solely for non-commercial research and education. Permission includes making and sharing adaptations and reproducing excerpts in scholarly publications, reviews and educational materials for those permitted purposes, subject to Sections 3 and 4.
+
+Permissions are limited by copyright and any applicable database or similar rights held by the Licensor. This licence does not assert exclusive rights over unprotectable facts, independent ideas or independently created material.
+
+3. Use restrictions
+
+Commercial use and clinical use are not permitted under this licence. Clinical use remains prohibited even when no fee is charged and even when conducted by a public hospital, university, charity or other non-profit organisation. Permission for non-commercial use does not grant permission for clinical use.
+
+Any proposed commercial or clinical use requires separate written permission from the relevant rightsholders and compliance with all other applicable legal, ethical, institutional and regulatory requirements. Separate permission would not establish clinical validity, regulatory approval or fitness for patient care.
+
+The example data must not be used to attempt to identify, re-identify or contact any participant, or to link an example to identifiable health records or other identifying information. Do not remove protections or notices in order to facilitate such a use. Publication of a short excerpt is not a warranty that it is anonymous or that additional data may be released.
+
+4. Attribution, modifications and redistribution
+
+Copies or redistributions of the Material must retain the applicable copyright and attribution notices, this licence, the non-commercial and non-clinical restrictions, and the warranty disclaimer. Give reasonable attribution to EEGist and to the authors of the associated manuscript using the citation supplied with the release, and provide a link or reference to the source version and this licence where practicable. No endorsement by the authors or their institutions may be implied.
+
+Clearly identify modifications and distinguish them from the original release. Do not present modified EEG data, model outputs, attribution maps or altered scientific descriptions as original study results. When redistributing the Material or adaptations of it, including as part of a hosted demonstration, preserve these restrictions for the original Material and its adaptations and make this licence reasonably accessible. A change to the Material does not remove these conditions or allow the original Material to be relicensed with unrestricted commercial or clinical permissions.
+
+These requirements do not extend to independently created material merely distributed alongside the Material, and do not require a separate scholarly publication to be licensed as EEGist software. Any incorporated Material remains subject to the applicable rights and conditions. Ordinary scientific criticism, reporting and independent findings are not prohibited.
+
+5. No additional rights or approvals
+
+No trademark, logo, endorsement or patent licence is granted except to the extent necessarily permitted by applicable law. Rights of privacy, confidentiality, data protection and other rights not controlled by the Licensor are not waived. You remain responsible for any additional permissions and compliance needed for your use.
+
+Nothing in this licence limits applicable statutory exceptions, limitations or rights that cannot lawfully be restricted, or permissions validly obtained independently. Nothing purports to revoke permissions already granted under another licence or the permissions necessarily granted through the hosting platform's applicable terms. Third-party licences are not replaced or restricted by this licence.
+
+6. No warranty and limitation of liability
+
+To the fullest extent permitted by applicable law, the Material is provided "as is" and "as available", without warranties, express or implied, including warranties of accuracy, completeness, fitness for a particular purpose, merchantability or non-infringement. It is an illustrative research and educational resource, not a validated clinical tool. No warranty is made about the reliability of a model output, interpretation of an attribution, availability of a future service, or anonymity of released data.
+
+To the fullest extent permitted by applicable law, the Licensors and contributors shall not be liable for loss, injury or damages arising from access to, use of, modification of, redistribution of, or inability to use the Material. Nothing excludes liability that applicable law does not allow to be excluded.
+
+7. Term and breach
+
+The permissions granted by this licence continue while its conditions are met. A breach terminates the breaching user's permissions under this licence. Continued use that requires those permissions must cease unless the relevant Licensor restores permission in writing. Termination does not affect uses independently permitted by law or by a separate valid permission. Attribution, use restrictions, disclaimers and provisions that by their nature remain relevant survive to the extent applicable.
+
+8. Contact and retained rights
+
+Questions and requests for additional permission may be addressed to Leonardo Corsi, lcorsi@dongnocchi.it, as the project contact. Being the contact does not imply sole ownership or authority to license every right without the relevant rightsholders' approval. Rights not expressly granted are reserved by their respective holders.

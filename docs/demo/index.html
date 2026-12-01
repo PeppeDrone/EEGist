@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore five selected held-out EEG examples with precomputed model outputs and feature comparisons. Non-commercial research demonstration, not for clinical use.">
+  <meta name="color-scheme" content="dark">
+  <title>Interactive demo | EEGist</title>
+  <link rel="stylesheet" href="../assets/css/demo.css">
+  <script type="module" src="../assets/js/demo.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M1 12h5l3-8 5 16 3-8h6"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 5h16M3 10h10M3 15h18M3 20h7"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16M16 4v16"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15v-4m5 4V7m5 8V4"/></symbol>
+  <symbol id="i-points" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="5" r="1.5"/><circle cx="15" cy="15" r="3"/><circle cx="5" cy="18" r="1.5"/><path d="m8 9 5 4m3-5-1 4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8V4Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5Zm0 0v6h5M8 13h8m-8 4h5"/></symbol>
+</defs></svg>
+
+<nav class="site-nav study-nav" aria-label="Main navigation"><div class="wrap study-nav-inner">
+  <a class="study-brand" href="../index.html" aria-label="EEGist home">EEGIST</a>
+  <a href="../index.html#how">How it works</a><a href="../index.html#results">Results</a><a href="../index.html#transfer" class="study-nav-optional">External data</a><a href="../index.html#scope" class="study-nav-optional">Scope</a><a href="../index.html#cite">Citation</a><a href="./" aria-current="page">Demo</a>
+</div></nav>
+
+<main id="main" class="wrap">
+  <header class="demo-hero">
+    <div class="hero-copy"><h1>A closer look<br>at <span>your EEG.</span></h1><p class="hero-description">Explore our models through five selected held-out EEG examples.</p><p class="hero-meta">For non-commercial and educational use only. Not for clinical use.</p></div>
+    <div class="hero-visual" aria-hidden="true"><svg id="hero-wave" viewBox="0 0 440 106"></svg></div>
+  </header>
+
+  <aside class="preview-notice" hidden><button id="about-open" type="button">About this demo</button></aside>
+  <div id="protocol-warning" class="error-banner" hidden>Open this page through a local HTTP server, not by double-clicking the HTML file.</div>
+  <noscript><div class="error-banner">JavaScript is required for this interactive demonstration.</div></noscript>
+
+  <section class="upload-section" aria-labelledby="upload-heading">
+    <div class="section-heading"><div><h2 id="upload-heading">Choose how to explore EEGist.</h2></div></div>
+    <div id="upload-idle" class="upload-layout">
+      <div id="dropzone" class="dropzone" aria-disabled="true" aria-describedby="file-hint">
+        <div class="upload-icon"><svg class="icon"><use href="#i-upload"/></svg></div>
+        <h3>Inference on your EEG</h3>
+        <button class="button primary browse-visual" type="button" disabled>Choose EEG file</button>
+        <p id="file-hint" class="file-hint">Planned for publication</p>
+      </div>
+      <div class="sample-card"><svg id="sample-wave" viewBox="0 0 260 65" aria-hidden="true"></svg><h3>No file at hand? Explore an example</h3><p><a id="examples-about-open" href="../examples/" aria-haspopup="dialog">About the examples</a>.</p><label class="sr-only" for="example-select">Example</label><select id="example-select" hidden><option value="testeeg01">Test EEG 01</option><option value="testeeg02">Test EEG 02</option><option value="testeeg03">Test EEG 03</option><option value="testeeg04">Test EEG 04</option><option value="testeeg05">Test EEG 05</option></select><div class="example-options" role="group" aria-label="Choose an example"><button type="button" data-example="testeeg01" aria-pressed="true">Test EEG 01</button><button type="button" data-example="testeeg02" aria-pressed="false">Test EEG 02</button><button type="button" data-example="testeeg03" aria-pressed="false">Test EEG 03</button><button type="button" data-example="testeeg04" aria-pressed="false">Test EEG 04</button><button type="button" data-example="testeeg05" aria-pressed="false">Test EEG 05</button></div><button id="load-sample" class="button primary" type="button">Open</button></div>
+    </div>
+    <div id="upload-error" class="error-banner" role="alert" hidden></div>
+    <div id="upload-progress" class="upload-progress" hidden>
+      <div class="progress-label"><span id="progress-phase">Loading…</span><span><span id="upload-speed"></span> <strong id="progress-number">0%</strong></span><button id="cancel-upload" class="text-button" type="button">Cancel</button></div>
+      <progress id="upload-bar" value="0" max="100" aria-label="Loading progress"></progress>
+      <span id="selected-name" hidden></span><span id="selected-detail" hidden></span><span id="progress-detail" hidden></span>
+    </div>
+    <div id="upload-complete" class="upload-complete" hidden><span>Ready</span><span id="completion-message" hidden></span><button id="new-recording" type="button" hidden>Start again</button></div>
+    <div class="upload-privacy" hidden></div>
+  </section>
+
+  <section id="empty-preview" hidden></section>
+
+  <div id="results" hidden>
+    <div class="workspace-heading"><div><h2 tabindex="-1" id="results-heading">Your demo workspace<span class="synthetic-pill"></span></h2><p>Selected held-out example with precomputed outputs.</p></div><div class="export-actions"><button id="download-report" class="button secondary" type="button"><svg class="icon"><use href="#i-download"/></svg>Demo report</button><button id="download-features" class="button quiet" type="button">Features CSV</button></div></div>
+    <div class="record-summary"><div><span>DISPLAYED SEGMENT</span><strong id="meta-duration">30 <small>s</small></strong></div><div><span>CHANNELS</span><strong id="meta-channels">19</strong></div><div><span>SAMPLE RATE</span><strong id="meta-fs">128 <small>Hz</small></strong></div><div><span>REFERENCE SET</span><strong id="meta-reference">Training set</strong></div></div>
+    <section id="decision-form" class="decision-form panel" hidden aria-labelledby="decision-heading"><h3 id="decision-heading">Model report</h3><p>For each finding, the model selected on validation data marks the predicted class. The percentage is the probability assigned to that class by the model.</p><div id="decision-items" class="decision-items"></div></section>
+
+    <section id="findings" class="workspace-section" aria-labelledby="findings-heading">
+      <div class="section-heading"><div><h2 id="findings-heading">Eight findings. Four perspectives.</h2><p>Model-assigned probability: probability of the outcome based on the input, according to the model.</p></div></div>
+      <div class="panel probabilities-panel">
+        <div class="panel-toolbar prediction-toolbar"><div id="prediction-legend" class="prediction-legend" aria-label="Models"></div><button id="prediction-view" class="button quiet view-toggle" type="button" aria-pressed="false" aria-label="Table view"><svg class="icon"><use href="#i-table"/></svg><span>Table</span></button></div>
+        <div id="probability-rows"></div>
+        <div id="comparison-container" class="comparison-scroll" hidden><table id="comparison-table"><caption class="sr-only">Saved positive-class probabilities for all four models</caption></table></div>
+        <div class="panel-footnote"><span class="legend-dot sample-dot"></span><span>Model-assigned probabilities are not validated clinical risk estimates.</span></div>
+      </div>
+    </section>
+
+    <section id="features" class="workspace-section" aria-labelledby="features-heading">
+      <div class="section-heading"><div><h2 id="features-heading">Where does the EEG sit?</h2><p>Find your placement across features used by the baseline model.</p></div></div>
+      <div class="development-context"><div><strong id="development-label">Careggi University Hospital ER 2023-2024</strong><p id="development-detail">Training-set aggregate reference.</p></div><span class="sample-key"><span class="diamond-key"></span>Selected example</span></div>
+      <div class="feature-controls panel" aria-label="Feature filters">
+        <div class="roi-filter"><span class="toolbar-label">REGIONS OF INTEREST</span><div id="roi-filters" class="roi-filters" role="group" aria-label="Filter by ROI"></div></div>
+        <div class="feature-filter-groups"><div><span class="toolbar-label">FEATURE DOMAIN</span><div id="domain-filters" class="filter-chips" role="group" aria-label="Filter by feature domain"></div></div><div><span class="toolbar-label">RECORDING SUMMARY</span><div id="summary-filters" class="filter-chips" role="group" aria-label="Filter by recording summary"></div></div></div>
+      </div>
+      <div class="feature-count-line"><span id="feature-count" role="status"></span><button id="reset-feature-filters" class="text-button" type="button">Reset filters</button></div>
+      <div id="real-feature-search" class="feature-search" hidden><label for="feature-query">Find a feature</label><input id="feature-query" type="search" placeholder="Search feature, region or summary"><div class="real-roi-controls"><label><input id="real-roi-all" type="checkbox" checked> All ROIs</label><div id="real-roi-buttons" class="roi-filters" role="group" aria-label="Filter by region of interest"></div><select id="real-roi" multiple aria-label="Selected regions" hidden></select></div><label>Domain<select id="real-domain" multiple aria-label="Filter real features by domain"></select></label><label>Summary<select id="real-summary" multiple aria-label="Filter real features by summary"></select></label><button id="real-filter-reset" class="text-button" type="button">Reset filters</button></div>
+      <div id="feature-grid" class="feature-grid"></div>
+      <p class="section-note">Feature distributions summarize the training set.</p>
+    </section>
+
+    <section id="signal" class="workspace-section" aria-labelledby="signal-heading">
+      <div class="section-heading"><div><h2 id="signal-heading">Go back to the recording.</h2><p>Explore the 30-second excerpt. Display controls do not change model outputs.</p></div></div>
+      <div class="panel viewer-panel">
+        <div class="viewer-toolbar"><div class="viewer-playback"><button class="icon-button" id="trace-prev" type="button" aria-label="Previous EEG window"><svg class="icon"><use href="#i-prev"/></svg></button><button class="icon-button play-button" id="trace-play" type="button" aria-label="Play EEG" aria-pressed="false"><svg class="icon"><use href="#i-play"/></svg></button><button class="icon-button" id="trace-next" type="button" aria-label="Next EEG window"><svg class="icon"><use href="#i-next"/></svg></button><output id="trace-time">00:00 - 00:10</output></div><div class="viewer-selectors"><label>Window<select id="trace-window"><option value="5">5 s</option><option value="10" selected>10 s</option><option value="20">20 s</option></select></label><label>Scale<select id="trace-scale"><option value="50">50 uV / row</option><option value="100" selected>100 uV / row</option><option value="200">200 uV / row</option></select></label><label>Polarity<select id="trace-polarity"><option value="up" selected>Negative up</option><option value="down">Negative down</option></select></label></div></div>
+        <div id="filter-toolbar" class="filter-toolbar"><span class="toolbar-label">DISPLAY FILTERS</span><label class="filter-switch"><input id="filter-hp" type="checkbox" checked><span class="switch-track"></span><span>High-pass <b>0.5 Hz</b></span></label><label class="filter-switch"><input id="filter-lp" type="checkbox" checked><span class="switch-track"></span><span>Low-pass <b>35 Hz</b></span></label><label class="filter-switch"><input id="filter-notch" type="checkbox" checked><span class="switch-track"></span><span>Notch <b>50 Hz</b></span></label></div>
+        <div class="attribution-toolbar"><div class="attribution-controls"><label class="filter-switch"><input id="attribution-enabled" type="checkbox"><span class="switch-track"></span><span>Integrated Gradients <b></b></span></label><label class="field-inline">Model <select id="attribution-model" aria-label="Attribution model"></select></label><label class="field-inline">Outcome <select id="attribution-finding" aria-label="Attribution outcome"></select></label></div><div class="attribution-detail"><span id="attribution-status" role="status"></span><span class="attribution-key" id="attribution-key" hidden><span id="ig-caption">Contribution to model probability:</span><span id="ig-negative"></span><i></i><span id="ig-positive"></span></span></div></div>
+        <div class="trace-info"><span><span class="status-dot"></span><span id="trace-source">Selected example</span></span><span>µV</span></div>
+        <div class="trace-container" id="trace-container"><canvas id="trace-canvas" tabindex="0" role="img" aria-label="EEG excerpt. Use left and right arrow keys to move through the segment."></canvas><div id="trace-loading" class="trace-loading" hidden>Loading trace...</div><div id="trace-cursor" class="trace-cursor" hidden></div></div>
+        <div id="trace-error" class="error-banner" role="alert" hidden></div>
+        <div class="timeline"><div class="overview-label"><span>DISPLAYED SEGMENT</span><span>00:30 / excerpt</span></div><canvas id="trace-overview" aria-hidden="true"></canvas><label class="sr-only" for="trace-position">Recording position, in seconds</label><input id="trace-position" type="range" min="0" max="20" step="0.25" value="0"><div class="timeline-ticks"><span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span></div></div>
+        <div class="viewer-footer"><div class="event-buttons" hidden></div><button id="trace-reset" type="button" class="text-button">Reset viewer</button></div>
+      </div>
+
+    </section>
+
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap"><a class="wordmark" href="../index.html">EEGIST</a><p>For non-commercial research and education only. Not for clinical use.</p><a href="../terms/">Terms of use</a><a href="../terms/LICENSE.txt">License</a><a href="../index.html#scope">Study scope <svg class="icon"><use href="#i-arrow"/></svg></a></div></footer>
+<div id="app-status" class="sr-only" role="status" aria-live="polite"></div>
+<dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-heading"><h2 id="about-title">What this demo does</h2><button id="about-close" type="button" class="icon-button" aria-label="Close demo information"><svg class="icon"><use href="#i-close"/></svg></button></div><p>Inference is currently unavailable. The five static examples contain authorised 30-second EEG segments and saved test results; opening one does not run inference.</p><p>The demo is intended for non-commercial research and education, not clinical decisions.</p><button id="about-done" type="button" class="button primary">Back to the demo</button></dialog>
+<dialog id="examples-dialog" aria-labelledby="examples-title"><div class="dialog-heading"><h2 id="examples-title">About the examples</h2><button id="examples-close" type="button" class="icon-button" aria-label="Close information about the examples"><svg class="icon"><use href="#i-close"/></svg></button></div><p>These five EEGs were selected to illustrate findings and are the same as those in Figure 8 of the manuscript.</p><p>Predictions and features describe each complete recording; the EEG displayed at the end covers only a 30-second excerpt. Observed findings come from the clinical report. The coloured overlay shows which parts of the excerpt influenced the selected model's output.</p><p>Results are precomputed and are not clinical risk estimates. No inference is performed when an example is opened.</p><button id="examples-done" type="button" class="button primary">Back to the demo</button></dialog>
+<script>if(location.protocol==='file:'){document.getElementById('protocol-warning').hidden=false;}</script>
+</body>
+</html>

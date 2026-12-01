@@ -1,0 +1,2 @@
+# Optional: only for browser integration tests.
+playwright==1.57.0

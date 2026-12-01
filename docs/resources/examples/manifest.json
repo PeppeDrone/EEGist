@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "authorised-static-held-out-examples",
+  "case_count": 5,
+  "models": [
+    {
+      "id": "roi",
+      "name": "ROI-feature model"
+    },
+    {
+      "id": "eegnet",
+      "name": "EEGNet"
+    },
+    {
+      "id": "ddc",
+      "name": "DualDomainConformer"
+    },
+    {
+      "id": "sgc",
+      "name": "SpatialGraphConformer"
+    }
+  ],
+  "best_model_marker": "Best model was selected once per outcome by validation balanced accuracy at threshold 0.5, then lower validation log-loss; it was not selected from these five held-out examples.",
+  "attribution_note": "DDC and SGC attribution maps describe three consecutive 10-second inputs within each displayed excerpt.",
+  "cases": [
+    {
+      "id": "testeeg01",
+      "metadata": "testeeg01/metadata.json",
+      "ig_outcome": "frequency",
+      "ig_model": "ddc"
+    },
+    {
+      "id": "testeeg02",
+      "metadata": "testeeg02/metadata.json",
+      "ig_outcome": "epileptiform",
+      "ig_model": "ddc"
+    },
+    {
+      "id": "testeeg03",
+      "metadata": "testeeg03/metadata.json",
+      "ig_outcome": "focal_slowing",
+      "ig_model": "ddc"
+    },
+    {
+      "id": "testeeg04",
+      "metadata": "testeeg04/metadata.json",
+      "ig_outcome": "focal_slowing",
+      "ig_model": "ddc"
+    },
+    {
+      "id": "testeeg05",
+      "metadata": "testeeg05/metadata.json",
+      "ig_outcome": "frequency",
+      "ig_model": "ddc"
+    }
+  ]
+}

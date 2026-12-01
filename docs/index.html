@@ -38,7 +38,6 @@ nav a{color:var(--muted)} nav a:hover{color:var(--text);text-decoration:none}
 sup{font-size:.65em}
 section{padding:58px 0}
 h2{font-size:30px;letter-spacing:-.01em;margin:0 0 8px}
-h2 small{display:block;font-size:13px;letter-spacing:.18em;color:var(--teal);text-transform:uppercase;margin-bottom:6px;font-weight:600}
 p.lead{color:var(--muted);max-width:780px;margin:6px 0 22px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s} .reveal.in{opacity:1;transform:none}
@@ -101,43 +100,44 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:13.5px;text-align:center
   .stats{grid-template-columns:1fr 1fr}.grid2,.explain{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}
   .bar{grid-template-columns:120px 1fr 40px} nav a.hide{display:none}
 }
+@media(max-width:560px){nav .wrap{gap:12px;font-size:11px}nav b{font-size:13px;letter-spacing:.1em}}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas><div class="veil"></div>
 
-<nav><div class="wrap"><b>EEGIST</b><a href="#how">How it works</a><a href="#results">Results</a><a href="#transfer" class="hide">External data</a><a href="#scope" class="hide">Scope</a><a href="#cite">Citation</a></div></nav>
+<nav><div class="wrap"><b>EEGIST</b><a href="#how">How it works</a><a href="#results">Results</a><a href="#transfer" class="hide">External data</a><a href="#scope" class="hide">Scope</a><a href="#cite">Citation</a><a href="demo/" style="color:var(--teal)">Demo</a></div></nav>
 
 <header class="hero"><div class="wrap">
   <h1>EEGist</h1>
   <p class="tag">The gist of an emergency EEG.</p>
   <p class="sub">Recovering the findings of the clinical EEG report from the whole recording, in emergency-department patients, with a feature model and three deep networks, tested on held-out patients and on three public datasets.</p>
   <canvas id="heroTrace" aria-hidden="true"></canvas>
-  <div class="btns"><span class="btn primary off">Paper (coming soon)</span><span class="btn off">Code (on request)</span><a class="btn" href="#cite">Citation</a></div>
-  <p class="authors">Piergiuseppe Liuzzi<sup>1</sup>, Maenia Scarpino<sup>2</sup>, Leonardo Corsi<sup>1,*</sup>, Benedetta Piccardi<sup>3</sup>, Peiman Nazerian<sup>4</sup>, Ilaria Sgrilli<sup>2</sup>, Calogero Maria Oddo<sup>5,6</sup>, Andrea Nencioni<sup>4</sup>, Andrea Mannini<sup>1,†</sup> &amp; Antonello Grippo<sup>2,†</sup></p>
-  <p class="affil"><sup>1</sup>IRCCS Fondazione Don Carlo Gnocchi ETS, Florence, Italy · <sup>2</sup>Neurophysiopathology Unit, Careggi University Hospital, Florence, Italy · <sup>3</sup>Stroke Unit, Careggi University Hospital, Florence, Italy · <sup>4</sup>Emergency Department, Careggi University Hospital, Florence, Italy · <sup>5</sup>The BioRobotics Institute, Scuola Superiore Sant’Anna, Pisa, Italy · <sup>6</sup>[second affiliation] · *corresponding author · <sup>†</sup>equal contribution</p>
+  <div class="btns"><span class="btn off">Paper (coming soon)</span><a class="btn primary" href="demo/">Try EEGist</a><a class="btn" href="#cite">Citation</a></div>
+  <p class="authors">Piergiuseppe Liuzzi<sup>1</sup>, Maenia Scarpino<sup>2</sup>, Leonardo Corsi<sup>1,3,*</sup>, Andrea Nencioni<sup>4</sup>, Benedetta Piccardi<sup>5</sup>, Peiman Nazerian<sup>4</sup>, Andrea Mannini<sup>6,†</sup> &amp; Antonello Grippo<sup>2,†</sup></p>
+  <p class="affil"><sup>1</sup>IRCCS Fondazione Don Carlo Gnocchi ETS, Via di Scandicci 269, Florence, Italy; <sup>2</sup>Neurophysiopathology Unit, Careggi University Hospital, Florence, Italy; <sup>3</sup>The BioRobotics Institute, Scuola Superiore Sant’Anna, Pisa, Italy; <sup>4</sup>Emergency Department, Careggi University Hospital, Florence, Italy; <sup>5</sup>Stroke Unit, Careggi University Hospital, Florence, Italy; <sup>6</sup>Dipartimento di Ingegneria dell’Informazione (DINFO), Università degli Studi di Firenze, Florence, Italy; *corresponding author; <sup>†</sup>equal contribution</p>
 </div></header>
 
 <main>
 <section><div class="wrap reveal">
-  <h2><small>Abstract</small>What is in a routine EEG report, and can it be read from the signal?</h2>
-  <p class="lead">Routine EEG guides the emergency care of seizures and altered consciousness, but expert reading is scarce and varies between readers. In 1,510 emergency patients, split at patient level, we compared a model on region-of-interest summary features of the whole recording with three deep networks on the raw 19-channel signal, for eight findings of the clinical report. All models were tested on held-out patients with complete-recording inference and then, without retraining, on three public datasets. The findings were recovered with AUROC between 0.68 and 0.90; explanations of the deep networks were tested for faithfulness, stability and dependence on what the network learned. These results measure agreement with a clinician’s report, not with a physiological ground truth.</p>
+  <h2>What is in a routine EEG report, and can it be read from the signal?</h2>
+  <p class="lead">Routine EEG guides the emergency care of seizures and altered consciousness, but expert reading is scarce and varies between readers. In 1,510 emergency patients, split at patient level, we compared a model on region-of-interest summary features of the whole recording with three deep networks on the raw 19-channel signal, for eight findings of the clinical report. All models were tested on held-out patients with complete-recording inference; the three deep networks were also evaluated without retraining on three public datasets. The findings were recovered with AUROC between 0.68 and 0.90; explanations of the deep networks were tested for faithfulness, stability and dependence on what the network learned. These results measure agreement with a clinician’s report, not with a physiological ground truth.</p>
 </div></section>
 
 <section id="how"><div class="wrap reveal">
-  <h2><small>How it works</small>From the whole recording to eight report findings</h2>
-  <p class="lead">Every window of the recording is scored, the window scores are averaged, and each model returns a probability for each finding. Click a finding to see the kind of signal change that defines it.</p>
+  <h2>From the whole recording to eight report findings</h2>
+  <p class="lead">The baseline uses features from the recording. Deep networks score windows and aggregate their outputs for each finding. Click a finding to see the kind of signal change that defines it.</p>
   <div class="card">
     <div class="pipe">
-      <div><h3>1 · Complete recording</h3><canvas id="raw"></canvas><div class="note">Sliding 10 s window over 19 channels (schematic).</div></div>
+      <div><h3>1. Complete recording</h3><canvas id="raw"></canvas><div class="note">EEGNet uses 4 s windows; conformers use 10 s windows (schematic).</div></div>
       <div class="arrow"></div>
-      <div><h3>2 · Four models</h3><div class="models">
+      <div><h3>2. Four models</h3><div class="models">
         <div class="chip"><i style="background:var(--roi)"></i>ROI-feature model</div>
         <div class="chip"><i style="background:var(--eegnet)"></i>EEGNet</div>
         <div class="chip"><i style="background:var(--ddc)"></i>DualDomainConformer</div>
         <div class="chip"><i style="background:var(--sgc)"></i>SpatialGraphConformer</div></div></div>
       <div class="arrow"></div>
-      <div><h3>3 · Report findings</h3><div class="finds" id="finds"></div></div>
+      <div><h3>3. Report findings</h3><div class="finds" id="finds"></div></div>
     </div>
     <div class="explain">
       <canvas id="big"></canvas>
@@ -147,84 +147,83 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:13.5px;text-align:center
 </div></section>
 
 <section id="results"><div class="wrap">
-  <h2 class="reveal"><small>Results</small>A few results that matter</h2>
+  <h2 class="reveal">A few results that matter</h2>
   <div class="stats reveal" style="margin-top:20px">
     <div class="card stat"><div class="n" data-count="1510" data-dec="0">0</div><div class="l">emergency patients, 504 hours of EEG</div></div>
-    <div class="card stat"><div class="n" data-count="0.896" data-dec="3">0</div><div class="l">best AUROC on held-out patients (background frequency)</div></div>
+    <div class="card stat"><div class="n" data-count="0.90" data-dec="2">0</div><div class="l">best AUROC on held-out patients (background frequency)</div></div>
     <div class="card stat"><div class="n" data-count="5510" data-dec="0">0</div><div class="l">external recordings scored, 1,620 hours, no retraining</div></div>
     <div class="card stat"><div class="n" data-count="24" data-dec="0" data-suffix=" / 24">0</div><div class="l">model–finding pairs with faithful explanations</div></div>
   </div>
 
   <div class="card reveal" style="margin-top:22px">
-    <p class="big-claim"><b>1 · Findings of the report are recoverable from the signal.</b></p>
-    <p class="note" style="margin-bottom:8px">AUROC on 302 held-out test patients, complete recordings; bars are 95% patient-bootstrap intervals. Hover for values.</p>
+    <p class="big-claim"><b>1. Findings of the report are recoverable from the signal.</b></p>
+    <p class="note" style="margin-bottom:8px">AUROC on 302 held-out test patients (296 for focal and bilateral slowing), complete recordings; bars are 95% patient-bootstrap intervals. Hover for values.</p>
     <div class="legend" id="legModels"></div>
     <svg id="dots" role="img" aria-label="AUROC by finding and model" style="width:100%;height:auto"></svg>
     <div class="kpis">
-      <div class="kpi"><b>0.87</b><span>abnormal EEG, deep networks (feature model 0.86)</span></div>
-      <div class="kpi"><b>0.89</b><span>asymmetry with the SpatialGraphConformer (feature model 0.83)</span></div>
-      <div class="kpi"><b>0.68–0.71</b><span>bilateral slowing, the hardest finding for every model</span></div>
+      <div class="kpi"><b>0.87</b><span>abnormal EEG, deep networks (feature model 0.79)</span></div>
+      <div class="kpi"><b>0.89</b><span>asymmetry with the SpatialGraphConformer (feature model 0.84)</span></div>
+      <div class="kpi"><b>0.68–0.73</b><span>bilateral slowing, the hardest finding for every model</span></div>
     </div>
   </div>
 
   <div class="card reveal" id="transfer" style="margin-top:22px">
-    <p class="big-claim"><b>2 · The models transfer to other hospitals, countries and recording systems.</b></p>
+    <p class="big-claim"><b>2. External data: ranking and threshold behavior differ across settings.</b></p>
     <p class="note">Models applied unchanged to public datasets; thresholds and recalibration come from our validation patients only. NMT: 2,417 recordings (Pakistan). TUH: 2,993 recordings (USA). IFCN: epileptiform model against a clinical epilepsy diagnosis in 100 selected clips.</p>
     <div class="seg" id="seg"><button class="on" data-m="auroc">AUROC</button><button data-m="spec">Specificity at the fixed threshold 0.5</button></div>
     <svg id="ext" role="img" aria-label="External validation" style="width:100%;height:auto"></svg>
-    <p class="note">The ROI-feature model was not tested externally. Ranking ability transfers for all models; probabilities of the Conformers are more sensitive to the data they meet, as the next experiment shows.</p>
+    <p class="note">The ROI-feature model was not tested externally. The three networks were evaluated externally; ranking and threshold behavior differ across datasets, including near-zero conformer specificity on NMT at threshold 0.5.</p>
   </div>
 
   <div class="card reveal" style="margin-top:22px">
-    <p class="big-claim"><b>3 · What transfer requires: the full spectrum.</b></p>
+    <p class="big-claim"><b>3. Bandwidth can affect model outputs.</b></p>
     <p class="note">The NMT recordings contain almost no power above about 35 Hz. We low-pass filtered 120 TUH records at 35 Hz and rescored them with the frozen models. Press the switch.</p>
     <button class="toggle" id="lp"><span class="sw"></span><span>Band-limit the recording at 35 Hz</span></button>
     <div class="grid2" style="margin-top:0">
       <canvas id="spec"></canvas>
-      <div><p class="note" style="margin:0 0 8px"><b>Bars: average probability that the recording is abnormal (a score level, not accuracy).</b> Below each model, its AUROC, the ranking of recordings.</p><div class="bars" id="bw"></div><p class="note" style="margin-top:12px">Band-limiting shifts the scores of the Conformers, which read the 0.5–45 Hz spectrum, while the ranking of recordings is unchanged. Thresholds are therefore set for the recording system in use, with recalibration on its own validation data. EEGNet, which reads the raw signal, keeps the same scores.</p></div>
+      <div><p class="note" style="margin:0 0 8px"><b>Bars: average probability that the recording is abnormal (a score level, not accuracy).</b> Below each model, its AUROC, the ranking of recordings.</p><div class="bars" id="bw"></div><p class="note" style="margin-top:12px">Band-limiting shifts the scores of the Conformers, which read the 0.5–45 Hz spectrum, while ranking changes little for the conformers. EEGNet, which reads the raw signal, changes little.</p></div>
     </div>
   </div>
 
   <div class="card reveal" style="margin-top:22px">
-    <p class="big-claim"><b>4 · The explanations were tested, not just displayed.</b></p>
+    <p class="big-claim"><b>4. The explanations were tested, not just displayed.</b></p>
     <p class="note">Occlusion, Integrated Gradients, deletion, split-half stability, randomised networks, synthetic ground truth and concept probing, for 24 model–finding pairs.</p>
     <div class="kpis">
-      <div class="kpi"><b>24 / 24</b><span>pairs where removing the attributed signal lowers confidence more than random removal</span></div>
-      <div class="kpi"><b>0.89–0.96</b><span>median split-half stability of the attribution maps, by model</span></div>
-      <div class="kpi"><b>0.11–0.50</b><span>median similarity to the maps of a re-initialised network (low is good), by model</span></div>
+      <div class="kpi"><b>24 / 24</b><span>pairs where removing attributed signal lowers the probability assigned to the predicted class more than random removal</span></div>
+      <div class="kpi"><b>0.94</b><span>median split-half correlation of attribution maps across model–finding pairs</span></div>
+      <div class="kpi"><b>−0.05–0.33</b><span>range of conformer map similarity to re-initialised networks across outcomes</span></div>
     </div>
-    <p class="note" style="margin-top:12px">Inserted slow waves were localised to the expected band, and the focal-slowing and bilateral-slowing models responded differently to slowing in a few channels and slowing spread over both hemispheres.</p>
+    <p class="note" style="margin-top:12px">None of the eight EEGNet pairs passed all three explanation criteria, compared with 12 of 16 conformer pairs. Inserted slow waves were localised to the expected band, and the focal-slowing and bilateral-slowing models responded differently to slowing in a few channels and slowing spread over both hemispheres.</p>
   </div>
 </div></section>
 
 <section id="scope"><div class="wrap reveal">
-  <h2><small>Scope</small>How to read these results</h2>
+  <h2>How to read these results</h2>
   <ul class="clean">
     <li>The reference is the clinician’s report, a synthesis with measurement error: agreement with it is measured, not agreement with a physiological ground truth.</li>
-    <li>The test set has 302 patients, from one hospital and one period; confidence intervals are about ±0.04–0.05 wide, and almost all differences between models are within them.</li>
+    <li>The test set has 302 patients from one hospital and one period (296 evaluable for focal and bilateral slowing). After correction for multiple comparisons, SGC improved balanced accuracy for asymmetry and both conformers improved AUROC for abnormality; other differences did not establish a consistent advantage.</li>
     <li>External sets differ in population, labelling and recording; the IFCN reference is a clinical epilepsy diagnosis, not an annotation of epileptiform discharges.</li>
     <li>Explanations describe the models, not causal physiology.</li>
   </ul>
 </div></section>
 
 <section><div class="wrap reveal">
-  <h2><small>Data and code</small>Availability</h2>
-  <p class="lead">The code for the analysis is available on request. The clinical records and EEG contain sensitive patient information and are not public. The external datasets are public: TUH Abnormal EEG Corpus, NMT Scalp EEG Dataset and the IFCN sharp-transient clips (Kural et al., 2020).</p>
+  <h2>Availability</h2>
+  <p class="lead">An <a href="demo/">interactive demonstration</a> provides five selected held-out EEG examples with precomputed model outputs, feature comparisons and attribution maps. The complete clinical dataset is not publicly available. Inference on user-provided recordings is planned for publication. External datasets are available from their respective providers.</p>
+  <p>The public repository contains the frontend and examples. The inference code is only available upon reasonable request to the corresponding author solely for research purposes.</p>
 </div></section>
 
 <section id="cite"><div class="wrap reveal">
-  <h2><small>Citation</small>BibTeX</h2>
-  <pre>@article{liuzzi2026eegist,
-  title   = {Recovering routine EEG report findings from the whole recording in emergency-department patients:
-             feature-based and deep-learning models},
-  author  = {Liuzzi, Piergiuseppe and Scarpino, Maenia and Corsi, Leonardo and Piccardi, Benedetta and Nazerian, Peiman
-             and Sgrilli, Ilaria and Oddo, Calogero Maria and Nencioni, Andrea and Mannini, Andrea and Grippo, Antonello},
-  year    = {2026},
-  note    = {Manuscript in preparation}
+  <h2>BibTeX</h2>
+  <pre>@unpublished{liuzzi2026eegist,
+  title  = {Similar accuracy, different vulnerabilities: what EEG models rely on in emergency care},
+  author = {Liuzzi, Piergiuseppe and Scarpino, Maenia and Corsi, Leonardo and Nencioni, Andrea and Piccardi, Benedetta and Nazerian, Peiman and Mannini, Andrea and Grippo, Antonello},
+  year   = {2026},
+  note   = {Manuscript}
 }</pre>
 </div></section>
 </main>
-<footer><div class="wrap">EEGist · IRCCS Fondazione Don Carlo Gnocchi, Careggi University Hospital, Scuola Superiore Sant’Anna · schematic EEG animations are illustrations, not patient data.</div></footer>
+<footer><div class="wrap">EEGist; IRCCS Fondazione Don Carlo Gnocchi, Careggi University Hospital, Scuola Superiore Sant’Anna; schematic EEG animations are illustrations, not patient data.<br>For non-commercial research and education only. Not for clinical use. <a href="terms/">Terms of use</a>; <a href="terms/LICENSE.txt">License</a></div></footer>
 <div class="tip" id="tip"></div>
 
 <script>
@@ -367,14 +366,191 @@ MODELS.forEach(m => { legend.insertAdjacentHTML("beforeend", `<span><i style="ba
 
 // test-set AUROC (point, 95% CI low, high): ROI, EEGNet, DDC, SGC
 const AUROC = [
- ["Background frequency",[.891,.854,.925],[.863,.818,.904],[.894,.856,.928],[.896,.858,.929]],
- ["Topography",[.845,.801,.887],[.823,.771,.873],[.837,.788,.883],[.840,.791,.886]],
- ["Reactivity",[.856,.813,.897],[.846,.797,.890],[.853,.805,.894],[.861,.816,.902]],
- ["Asymmetry",[.826,.769,.880],[.801,.729,.866],[.850,.791,.905],[.889,.841,.935]],
- ["Epileptiform discharges",[.807,.751,.858],[.816,.759,.869],[.813,.759,.862],[.790,.734,.845]],
- ["Focal slowing",[.793,.726,.852],[.816,.758,.867],[.825,.767,.876],[.829,.771,.878]],
- ["Bilateral slowing",[.714,.640,.785],[.704,.630,.780],[.676,.594,.759],[.698,.619,.776]],
- ["Abnormal EEG",[.856,.811,.898],[.836,.789,.881],[.870,.829,.909],[.870,.828,.909]]];
+  [
+    "Background frequency",
+    [
+      0.88,
+      0.84,
+      0.92
+    ],
+    [
+      0.85,
+      0.81,
+      0.9
+    ],
+    [
+      0.89,
+      0.86,
+      0.93
+    ],
+    [
+      0.9,
+      0.86,
+      0.93
+    ]
+  ],
+  [
+    "Topography",
+    [
+      0.85,
+      0.81,
+      0.89
+    ],
+    [
+      0.84,
+      0.79,
+      0.89
+    ],
+    [
+      0.84,
+      0.79,
+      0.88
+    ],
+    [
+      0.84,
+      0.79,
+      0.89
+    ]
+  ],
+  [
+    "Reactivity",
+    [
+      0.85,
+      0.81,
+      0.9
+    ],
+    [
+      0.84,
+      0.79,
+      0.89
+    ],
+    [
+      0.85,
+      0.81,
+      0.89
+    ],
+    [
+      0.86,
+      0.82,
+      0.9
+    ]
+  ],
+  [
+    "Asymmetry",
+    [
+      0.84,
+      0.78,
+      0.9
+    ],
+    [
+      0.81,
+      0.74,
+      0.87
+    ],
+    [
+      0.85,
+      0.79,
+      0.9
+    ],
+    [
+      0.89,
+      0.84,
+      0.93
+    ]
+  ],
+  [
+    "Epileptiform discharges",
+    [
+      0.81,
+      0.75,
+      0.86
+    ],
+    [
+      0.81,
+      0.76,
+      0.87
+    ],
+    [
+      0.81,
+      0.76,
+      0.86
+    ],
+    [
+      0.79,
+      0.73,
+      0.84
+    ]
+  ],
+  [
+    "Focal slowing",
+    [
+      0.84,
+      0.78,
+      0.89
+    ],
+    [
+      0.8,
+      0.74,
+      0.86
+    ],
+    [
+      0.83,
+      0.77,
+      0.88
+    ],
+    [
+      0.83,
+      0.77,
+      0.88
+    ]
+  ],
+  [
+    "Bilateral slowing",
+    [
+      0.72,
+      0.65,
+      0.79
+    ],
+    [
+      0.73,
+      0.66,
+      0.8
+    ],
+    [
+      0.68,
+      0.59,
+      0.76
+    ],
+    [
+      0.7,
+      0.62,
+      0.78
+    ]
+  ],
+  [
+    "Abnormal EEG",
+    [
+      0.79,
+      0.74,
+      0.85
+    ],
+    [
+      0.84,
+      0.79,
+      0.88
+    ],
+    [
+      0.87,
+      0.83,
+      0.91
+    ],
+    [
+      0.87,
+      0.83,
+      0.91
+    ]
+  ]
+];
 (function dots() {
   const svg = $("#dots"), W = 980, rowH = 44, H = AUROC.length*rowH + 52, L = 190, R = 20, lo = .6, hi = 1;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -387,17 +563,17 @@ const AUROC = [
     MODELS.forEach((m, k) => {
       const [v, a, b] = row[k+1], yy = y + (k - 1.5)*7;
       const g = el("g", {}, svg); el("line", {x1:X(a), x2:X(b), y1:yy, y2:yy, stroke:m[2], "stroke-width":1.6, opacity:.5}, g); marker(g, m[3], X(v), yy, m[2], 4.2);
-      tooltip(g, `<b>${row[0]}</b><br>${m[1]}: ${v.toFixed(3)} (${a.toFixed(3)}–${b.toFixed(3)})`);
+      tooltip(g, `<b>${row[0]}</b><br>${m[1]}: ${v.toFixed(2)} (${a.toFixed(2)}–${b.toFixed(2)})`);
     });
   });
 })();
 
 // external validation: [AUROC, specificity at 0.5] for EEGNet, DDC, SGC
 const EXT = [
- ["TUH-Abnormal, evaluation set (276 recordings)",[[.80,.61],[.81,.21],[.83,.38]]],
- ["TUH-Abnormal, training partition (2,717)",[[.82,.68],[.78,.22],[.79,.38]]],
- ["NMT Scalp EEG Dataset (2,417)",[[.70,.38],[.69,.01],[.63,.00]]],
- ["IFCN clips, epileptiform vs epilepsy (100)",[[.78,.70],[.77,.48],[.71,.43]]]];
+ ["TUH-Abnormal, evaluation set (276 recordings)",[[.86,.64],[.81,.21],[.83,.38]]],
+ ["TUH-Abnormal, training partition (2,717)",[[.85,.65],[.78,.22],[.79,.38]]],
+ ["NMT Scalp EEG Dataset (2,417)",[[.66,.47],[.69,.01],[.63,.00]]],
+ ["IFCN clips, epileptiform vs epilepsy (100)",[[.71,.54],[.77,.48],[.71,.43]]]];
 let extMode = "auroc";
 function drawExt() {
   const svg = $("#ext"); svg.innerHTML = ""; const W = 980, rowH = 66, H = EXT.length*rowH + 30, L = 300, R = 40;
@@ -421,7 +597,7 @@ $("#seg").addEventListener("click", e => { const b = e.target.closest("button");
 const extLegend = document.createElement("div"); extLegend.className = "legend"; MODELS.slice(1).forEach(m => extLegend.insertAdjacentHTML("beforeend", `<span><i style="background:${m[2]}"></i>${m[1]}</span>`)); $("#seg").after(extLegend);
 
 /* ---------- bandwidth demo ---------- */
-const BW = [["EEGNet", C.eegnet, .58, .60, .77, .77], ["DualDomainConformer", C.ddc, .77, .98, .79, .79], ["SpatialGraphConformer", C.sgc, .71, 1.00, .81, .79]];   // mean P(abnormal) and AUROC, original and low-passed
+const BW = [["EEGNet", C.eegnet, .613, .618, .841, .843], ["DualDomainConformer", C.ddc, .774, .984, .788, .792], ["SpatialGraphConformer", C.sgc, .709, .996, .815, .788]];   // mean P(abnormal) and AUROC, original and low-passed
 const bwEl = $("#bw"); const bwFill = [], bwVal = [], bwSpec = [];
 BW.forEach(b => { const d = document.createElement("div"); d.className = "bar"; d.innerHTML = `<span>${b[0]}<br><small class="sp"></small></span><div class="track"><div class="fill" style="background:${b[1]}"></div></div><b>0</b>`; bwEl.appendChild(d); bwFill.push(d.querySelector(".fill")); bwVal.push(d.querySelector("b")); bwSpec.push(d.querySelector(".sp")); });
 const spec = $("#spec"); let sx, cut = 0, cutTarget = 0;
